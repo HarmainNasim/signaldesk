@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SignalDesk: lint",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "ruff", "check", "."],
+      "problemMatcher": []
+    },
+    {
+      "label": "SignalDesk: tests",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "pytest", "-q"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "SignalDesk: pre-publish checks",
+      "dependsOrder": "sequence",
+      "dependsOn": ["SignalDesk: lint", "SignalDesk: tests"],
+      "problemMatcher": []
+    },
+    {
+      "label": "SignalDesk: refresh offline scorecard",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "tests.evaluate", "--compare", "reports/baseline.json"],
+      "options": {
+        "env": { "SIGNAL_MODE": "offline", "SLACK_ENABLED": "false" }
+      },
+      "problemMatcher": []
+    }
+  ]
+}

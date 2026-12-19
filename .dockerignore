@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!signaldesk/
+!signaldesk/**
+!playbooks/
+!playbooks/**
+!reports/
+!reports/offline.json
+**/__pycache__/
+**/*.pyc

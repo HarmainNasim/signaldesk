@@ -1,0 +1,31 @@
+.venv/
+.env
+.env.*
+!.env.example
+*.db*
+*.sqlite*
+*.log
+__pycache__/
+.*cache/
+*.py[cod]
+.DS_Store
+*.zip
+node_modules/
+.coverage
+# Keep the original build brief in the local workspace only.
+/SignalDesk_Codex_Prompt.md
+# The Mac guides include local setup details. Keep them out of the public portfolio.
+/SignalDesk-*.docx
+/~$*.docx
+/SignalDesk-*.pages
+# Only the shared editor configuration belongs in Git.
+/.vscode/*
+!/.vscode/launch.json
+!/.vscode/settings.json
+!/.vscode/tasks.json
+!/.vscode/extensions.json
+# Only reviewed offline evaluation artifacts are shared by default.
+/reports/openai.*
+/reports/ollama.*
+# Personal working notes stay outside the repository and release archive.
+/.local-notes/

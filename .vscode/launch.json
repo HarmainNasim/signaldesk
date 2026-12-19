@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SignalDesk (offline demo)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "signaldesk",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "subProcess": false,
+      "env": {
+        "SIGNAL_MODE": "offline",
+        "SLACK_ENABLED": "false"
+      }
+    },
+    {
+      "name": "SignalDesk (use .env)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "signaldesk",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "subProcess": false
+    }
+  ]
+}
